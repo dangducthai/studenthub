@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudentHub · Wireframe Buổi 3</title>
+<style>
+* { box-sizing:border-box }
+body { margin:4% auto; width:min(1160px,94%); background:#f3f5f8; color:#25334b; font:16px/1.5 "Segoe UI",sans-serif }
+a { color:#294ba9 }
+main { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr)); gap:22px; margin:24px 0 }
+article { background:white; border:1px solid #bec8d6; border-radius:10px; padding:20px; break-inside:avoid }
+header,.row,.split { display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap }
+header { border-bottom:1px solid #d3d9e1; padding-bottom:12px; color:#546277; font-size:14px }
+h2 { font-size:20px; margin:18px 0 }
+.row,.box { margin:12px 0 }
+span,.box,i,b { border:1px solid #9aa7b9; padding:9px 11px; border-radius:5px; font-style:normal }
+span,em { flex:1; font-style:normal; min-width:94px }
+span,.box { background:#f8f9fc }
+b { display:inline-block; color:white; background:#34455d }
+small,footer { display:block; color:#455571; margin-top:16px }
+.center,footer { text-align:center }
+.center { max-width:310px; margin:auto }
+.center b { margin-top:14px; width:100% }
+.split > div { flex:1 1 150px }
+.split > div:first-child { flex-grow:2 }
+.bar { height:9px; background:linear-gradient(90deg,#596981 90%,#e7ebef 90%) }
+@media print { body { width:100%; font-size:12px; background:white } main { display:block } article { margin-bottom:14px } b { color:black } }
+</style>
+</head>
+<body>
+<a href="../public/index.php">← StudentHub</a>
+<h1>Wireframe · Buổi 3</h1>
+<p>10 màn hình dự kiến. Nút và số liệu dưới đây chỉ minh họa bố cục. Dấu * chỉ trường bắt buộc.</p>
+<p>Sinh viên đi từ 01 → 02 → 03 → 04. Giảng viên đi từ 01 → 05. Admin dùng 06–10.</p>
+<a href="../public/course_create.php">Mở form thêm học phần chạy bằng PHP →</a>
+<main>
+<article id="w01">
+    <header>SH / 01 <strong>Khách · F01</strong></header>
+    <h2>Đăng nhập</h2>
+    <div class="center"><strong>StudentHub</strong><div class="box">Email *</div><div class="box">Mật khẩu *　••••••••</div><small>Email hoặc mật khẩu không đúng</small><b>Đăng nhập</b></div>
+</article>
+<article id="w02">
+    <header>SH / 02 <strong>Sinh viên · F02</strong></header>
+    <h2>Danh sách lớp học phần</h2>
+    <div class="row"><span>Mã hoặc tên học phần…</span><i>Tìm lớp</i></div><div class="row"><span>Học kỳ ▾</span><span>Giảng viên ▾</span><span>Trạng thái ▾</span></div><div class="row"><strong>WEB101.01 · Lập trình Web</strong><em>Còn 4/40 chỗ</em><b>Chi tiết</b></div><div class="row"><strong>DBS201.01 · Cơ sở dữ liệu</strong><em>Đã đầy</em><b>Chi tiết</b></div><footer>‹　1　2　3　›</footer>
+</article>
+<article id="w03">
+    <header>SH / 03 <strong>Sinh viên · F03</strong></header>
+    <h2>Chi tiết lớp</h2>
+    <strong>WEB101.01 · Lập trình Web</strong><div class="row"><span>Học kỳ I</span><span>3 tín chỉ</span></div><p>Giảng viên · Nguyễn An</p><div class="bar"></div><p>36/40 sinh viên · Còn 4 chỗ</p><div class="row"><i>Quay lại</i><b>Đăng ký lớp</b></div><small>Khi lớp đã khóa hoặc đầy, hiện lý do thay cho nút đăng ký.</small>
+</article>
+<article id="w04">
+    <header>SH / 04 <strong>Sinh viên · F04</strong></header>
+    <h2>Lịch sử đăng ký</h2>
+    <div class="row"><span>Học kỳ ▾</span><span>Trạng thái ▾</span></div><div class="row"><strong>WEB101.01</strong><em>Đã đăng ký</em><i>Hủy đăng ký</i></div><div class="row"><strong>DBS201.01</strong><em>Đã hủy</em></div><div class="box">Hủy đăng ký WEB101.01?<div class="row"><i>Giữ lớp</i><b>Xác nhận hủy</b></div></div>
+</article>
+<article id="w05">
+    <header>SH / 05 <strong>Giảng viên · F05</strong></header>
+    <h2>Lớp phụ trách</h2>
+    <div class="row"><span>Học kỳ ▾</span><span>Lớp của tôi ▾</span></div><strong>WEB101.01 · 36 sinh viên</strong><div class="row"><span>Mã sinh viên</span><span>Họ tên</span></div><div class="row"><em>SV001</em><em>Trần Minh</em></div><div class="row"><em>SV002</em><em>Lê Anh</em></div><footer>‹　1　2　›</footer>
+</article>
+<article id="w06">
+    <header>SH / 06 <strong>Admin · F06</strong></header>
+    <h2>Quản lý học kỳ</h2>
+    <div class="row"><span>Học kỳ I · 2026–2027</span><i>Sửa</i><i>Xóa</i></div><strong>Thiết lập đăng ký</strong><div class="box">Tên học kỳ *</div><div class="row"><span>Mở từ *　▾</span><span>Đến *　▾</span></div><div class="row"><span>Trạng thái *　▾</span><b>Lưu học kỳ</b></div>
+</article>
+<article id="w07">
+    <header>SH / 07 <strong>Bản chạy Buổi 3 · F07</strong></header>
+    <h2>Thêm học phần</h2>
+    <div class="split"><div><div class="box">Mã học phần *　WEB101</div><div class="box">Tên học phần *　Lập trình Web</div><div class="box">Số tín chỉ *　3</div><b>Kiểm tra thông tin</b>　Nhập lại</div><div class="box">Kết quả kiểm tra<p>✓ Hợp lệ</p>WEB101<p>Lập trình Web</p>3 tín chỉ</div></div><small>Lỗi nằm dưới ô tương ứng. Chưa lưu vào CSDL.</small>
+</article>
+<article id="w08">
+    <header>SH / 08 <strong>Admin · F08</strong></header>
+    <h2>Quản lý lớp học phần</h2>
+    <div class="row"><span>Học kỳ ▾</span><span>Học phần ▾</span></div><div class="row"><span>Mã lớp *</span><span>Sĩ số tối đa *</span></div><div class="box">Giảng viên phụ trách *　▾</div><div class="row"><span>Trạng thái *　▾</span><b>Lưu lớp</b></div><div class="row"><strong>WEB101.01</strong><i>Sửa</i><i>Khóa</i><i>Xóa</i></div>
+</article>
+<article id="w09">
+    <header>SH / 09 <strong>Admin · F09</strong></header>
+    <h2>Quản lý tài khoản</h2>
+    <div class="row"><span>Họ tên *</span><span>Email *</span></div><div class="box">Mật khẩu khi tạo *　••••••••</div><div class="row"><span>Vai trò *　▾</span><span>Trạng thái *　▾</span></div><div class="row"><i>Hủy</i><b>Lưu tài khoản</b></div>
+</article>
+<article id="w10">
+    <header>SH / 10 <strong>Admin · F07</strong></header>
+    <h2>Danh mục học phần</h2>
+    <div class="row"><strong>Học phần</strong><b>+ Thêm học phần</b></div><div class="row"><span>Mã / Tên</span><span>Tín chỉ</span><span>Thao tác</span></div><div class="row"><em>WEB101 · Lập trình Web</em><em>3</em><i>Sửa</i><i>Xóa</i></div><div class="row"><em>DBS201 · Cơ sở dữ liệu</em><em>3</em><i>Sửa</i><i>Xóa</i></div><small>Xác nhận trước khi xóa. Báo lỗi nếu đã có lớp liên kết.</small>
+</article>
+</main>
+</body>
+</html>
