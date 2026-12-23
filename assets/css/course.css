@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #192944; background: #f5f7fc; }
+header { background: white; border-bottom: 1px solid #dfe5ee; }
+nav, main { width: min(1000px, 92%); margin: auto; }
+nav, .brand, .buttons { display: flex; align-items: center; gap: 12px; }
+nav { justify-content: space-between; min-height: 72px; }
+a { color: #2b4eb1; text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+.brand { font-size: 21px; font-weight: 750; color: #192944; }
+.brand span { background: #3155c6; padding: 8px; border-radius: 10px; font-size: 15px; color: white; }
+main { padding: 36px 0 52px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.6px; color: #3456b5; }
+h1, h2, p, dl { margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 38px); letter-spacing: -1px; }
+h2 { font-size: 21px; }
+.subtitle, .note, small, dt, .summary p { color: #53647f; }
+.columns { margin-top: 24px; display: grid; grid-template-columns: 1.65fr 1fr; gap: 24px; }
+form, section { background: white; border: 1px solid #dfe5ee; border-radius: 18px; box-shadow: 0 5px 18px #364a7608; }
+form, .summary { padding: clamp(20px, 3vw, 32px); }
+label { display: block; font-weight: 600; margin: 20px 0 6px; }
+input { width: 100%; border-radius: 9px; border: 1px solid #aab7cc; padding: 11px 13px; color: inherit; font: inherit; }
+:focus-visible { outline: 3px solid #91adff; outline-offset: 2px; }
+small, .note, dt { font-size: 14px; display: block; margin-top: 4px; }
+.warning, .valid { padding: 10px 14px; border-radius: 8px; margin-top: 14px; }
+.warning { background: #fff1ee; }
+.confirmation { color: #146441; margin-top: 12px; }
+[aria-invalid=true] { border-color: #bf3131; }
+[aria-invalid=true] + small, .warning { color: #a12020; }
+.buttons { gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 9px; background: #3155c6; color: white; padding: 12px 20px; cursor: pointer; }
+button:hover { background: #213e9e; }
+aside, form { min-width: 0; }
+.art { background: #e6edff; border-radius: 18px 18px 0 0; display: grid; place-items: center; padding: 12px; }
+.summary p { margin-top: 10px; }
+.summary .valid { background: #e4f7ee; color: #146441; }
+dt, aside .note { margin-top: 16px; }
+dd { font-weight: 600; margin: 2px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+    .columns { grid-template-columns: 1fr; }
+    main { padding-top: 24px; }
+    .art { display: none; }
+    nav { font-size: 14px; }
+    .brand { font-size: 18px; gap: 6px; }
+}
