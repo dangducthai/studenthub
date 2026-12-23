@@ -9,3 +9,7 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px; border: 1px solid #d5dde4; text-align: left; }
 .actions { display: flex; gap: 8px; }
 .actions form { display: inline; }
+.primary { display: inline-block; padding: 14px 20px; background: #3155c6; color: white; font-weight: 700; border-radius: 9px; text-decoration: none; }
+.primary:hover { background: #213e9e; }
+.links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; border-top: 1px solid #d5dde4; padding-top: 20px; }
+.links a { color: #294ba9; }

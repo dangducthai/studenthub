@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 $members = [
-    ['name' => 'Đặng Đức Thái', 'role' => 'Nhóm trưởng – Kiến trúc MVC & tích hợp', 'branch' => 'feature/mvc-core'],
-    ['name' => 'Nguyễn Đức Tài',  'role' => 'Cơ sở dữ liệu (ERD, SQL, Model/PDO)',     'branch' => 'feature/database'],
-    ['name' => 'Nguyễn Văn Dương',  'role' => 'CRUD thực thể chính & giao diện',          'branch' => 'feature/course-crud'],
-    ['name' => 'Nguyễn Tiến Dũng',  'role' => 'Đăng nhập, phân quyền, bảo mật (CSRF)',    'branch' => 'feature/auth'],
-    ['name' => 'Trần Nguyên Vũ',  'role' => 'Fetch API/JSON & kiểm thử',                'branch' => 'feature/live-search'],
+    ['name' => 'Đặng Đức Thái', 'role' => 'Nhóm trưởng, tích hợp và README', 'branch' => 'feature/b03-thai'],
+    ['name' => 'Nguyễn Đức Tài', 'role' => 'Wireframe và giao diện form', 'branch' => 'feature/b03-tai'],
+    ['name' => 'Nguyễn Văn Dương', 'role' => 'Danh sách form, validation và quy tắc nghiệp vụ', 'branch' => 'feature/b03-duong'],
+    ['name' => 'Nguyễn Tiến Dũng', 'role' => 'Route và kiểm thử', 'branch' => 'feature/b03-dung'],
+    ['name' => 'Trần Nguyên Vũ', 'role' => 'Form PHP, kiểm tra dữ liệu và CSRF', 'branch' => 'feature/b03-vu'],
 ];
 
 $topic = 'Hệ thống quản lý khóa học và đăng ký học phần';
@@ -30,7 +30,7 @@ function e(string $value): string
     <h1>Nhóm StudentHub</h1>
     <p><strong>Đề tài dự kiến:</strong> <?= e($topic) ?></p>
 
-    <h2>Thành viên và phân công</h2>
+    <h2>Thành viên và phân công Buổi 3</h2>
     <table>
         <thead>
         <tr><th>#</th><th>Họ tên</th><th>Vai trò</th><th>Nhánh Git</th></tr>
