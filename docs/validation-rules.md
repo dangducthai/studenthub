@@ -33,45 +33,6 @@ Quy ước chung: kiểm tra quyền ở máy chủ, đối chiếu CSRF trên P
 | F09 | role, status | Chỉ nhận sinh viên, giảng viên hoặc quản trị viên. Trạng thái hoạt động/khóa. Chặn tự khóa tài khoản Admin đang dùng |
 
 Mọi lỗi dữ liệu hiển thị sát trường liên quan. Với lỗi nghiệp vụ như lớp vừa đầy, báo ở đầu form và cho phép quay lại danh sách.
-
-## Ca kiểm tra F07
-
-Dùng token CSRF hợp lệ trong mỗi ca kiểm tra dữ liệu; thay đổi từng trường để xác định lỗi chính xác.
-
-| Ca | code | title | credits | Kết quả mong đợi |
-|---|---|---|---|---|
-| TC01 | WEB101 | Lập trình Web | 3 | Hợp lệ |
-| TC02 | web101 | Lập trình C++ | 1 | Chuẩn hóa mã thành WEB101, hợp lệ |
-| TC03 | IT2 | Cơ sở dữ liệu | 10 | Hợp lệ tại giới hạn trên |
-| TC04 | 1WEB | Lập trình Web | 3 | Lỗi mã: phải bắt đầu bằng chữ cái |
-| TC05 | WEB-01 | Lập trình Web | 3 | Lỗi mã: không cho phép dấu gạch ngang |
-| TC06 | AB | Lập trình Web | 3 | Lỗi mã: ít hơn 3 ký tự |
-| TC07 | WEB101 | AB | 3 | Lỗi tên: ít hơn 3 ký tự |
-| TC08 | WEB101 | 12345 | 3 | Lỗi tên: không có chữ cái |
-| TC09 | WEB101 | `<Web>` | 3 | Lỗi tên: chứa ký tự không được phép |
-| TC10 | WEB101 | Lập trình Web | 0 | Lỗi tín chỉ: ngoài khoảng 1–10 |
-| TC11 | WEB101 | Lập trình Web | 11 | Lỗi tín chỉ: ngoài khoảng 1–10 |
-| TC12 | WEB101 | Lập trình Web | 3.5 | Lỗi tín chỉ: không phải số nguyên hợp lệ |
-| TC13 | WEB101 | Lập trình Web | 03 | Lỗi tín chỉ: có số 0 đứng đầu |
-| TC14 | (trống) | (trống) | (trống) | Báo lỗi cả ba trường bắt buộc |
-
-Ca kiểm tra bảo mật riêng: gửi POST thiếu hoặc sai `_csrf` phải trả mã HTTP 403 và không xử lý dữ liệu học phần. Các ca trên là kết quả mong đợi, chưa phải biên bản chạy kiểm thử.
-
-## Ví dụ validation F06 (dự kiến)
-
-Giả sử tên học kỳ chưa tồn tại; các thời điểm theo múi giờ Việt Nam (UTC+7).
-
-| Trường | Dữ liệu đúng | Dữ liệu sai | Lý do từ chối dữ liệu sai |
-|---|---|---|---|
-| name | Học kỳ 2 - 2026–2027 | HK | Tên dưới 3 ký tự |
-| opens_at | 01/01/2027 08:00 | (trống) | Thiếu thời điểm bắt đầu |
-| closes_at | 15/01/2027 17:00 | 31/12/2026 17:00 | Kết thúc trước thời điểm bắt đầu hợp lệ |
-| status | mở | tạm dừng | Không thuộc hai trạng thái mở/khóa |
-
-Khi sửa từng trường sai, giữ các trường còn lại bằng dữ liệu đúng trong bảng. Nếu dữ liệu đầy đủ và hợp lệ, form có thể lưu khi chức năng này được triển khai.
-
-## Giải thích quy tắc đăng ký lớp F03 (dự kiến)
-
-**Không đăng ký vượt sĩ số:** chỉ chấp nhận đăng ký khi lớp đang mở, học kỳ cho phép đăng ký, sinh viên chưa đăng ký lớp đó và còn chỗ. Ví dụ lớp WEB101.01 có tối đa 40 sinh viên, hiện có 39 người đang đăng ký. Nếu hai sinh viên cùng gửi yêu cầu cho chỗ cuối cùng, hệ thống chỉ được chấp nhận một người. Sau đó người còn lại nhận thông báo lớp đã đầy.
+cho chỗ cuối cùng, hệ thống chỉ được chấp nhận một người. Sau đó người còn lại nhận thông báo lớp đã đầy.
 
 Khi có CSDL, việc kiểm tra điều kiện và ghi đăng ký phải nằm trong cùng một giao dịch; khóa bản ghi lớp khi kiểm tra sĩ số để các yêu cầu đồng thời không cùng sử dụng một chỗ. Kiểm tra lại đăng ký trùng và các trạng thái cần thiết trước khi ghi; nếu bất kỳ điều kiện nào không đạt, hủy giao dịch. Quy tắc này giúp số sinh viên đã đăng ký không vượt quá sức chứa và dữ liệu không bị mâu thuẫn.
