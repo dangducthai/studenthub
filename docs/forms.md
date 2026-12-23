@@ -1,6 +1,6 @@
 # StudentHub · Các form chính
 
-Phạm vi Buổi 3 là kiểm tra dữ liệu khi thêm học phần (F07), gồm đúng ba trường nhập liệu: mã học phần, tên học phần và số tín chỉ. Các form khác là thiết kế dự kiến. Mã F dùng chung với [quy tắc kiểm tra](validation-rules.md) và [danh sách route](routes.md).
+Buổi 3 triển khai phần kiểm tra dữ liệu khi thêm học phần (F07). Các form khác là thiết kế dự kiến. Mã F dùng chung với [quy tắc kiểm tra](validation-rules.md) và [danh sách route](routes.md).
 
 | Mã | Người dùng | Màn hình | Dữ liệu gửi | Kết quả |
 |---|---|---|---|---|
@@ -22,23 +22,3 @@ Mở [bản phác thảo 10 màn hình](wireframes.html) qua máy chủ PHP ho�
 - Học phần là môn trong danh mục, ví dụ WEB101. Lớp học phần là một lần mở môn ở một học kỳ, ví dụ WEB101.01. Sĩ số và giảng viên gắn với lớp.
 - Tìm và xem dùng GET. Đăng ký, hủy, tạo, sửa, xóa và khóa dùng POST. Hỏi lại trước khi hủy hoặc xóa.
 - Đăng ký lấy danh tính từ phiên đăng nhập. Không cho sinh viên tự chọn tài khoản khác để đăng ký.
-
-## Chi tiết form F07 – Thêm học phần
-
-| Nhãn hiển thị | Tên trường gửi (POST) | Kiểu nhập | Bắt buộc | Gợi ý |
-|---|---|---|---|---|
-| Mã học phần | `code` | Văn bản | Có | WEB101 |
-| Tên học phần | `title` | Văn bản | Có | Lập trình Web |
-| Số tín chỉ | `credits` | Số nguyên | Có | 3 |
-
-Nút chính: **Thêm học phần**. Form gửi kèm trường ẩn `_csrf` để kiểm tra yêu cầu; đây không phải trường nghiệp vụ thứ tư.
-
-Ví dụ nhập đúng: WEB101, Lập trình Web, 3. Nếu hợp lệ, người dùng nhận thông báo kết quả; ở Buổi 3 chưa lưu vào cơ sở dữ liệu. Nếu nhập mã WEB-01, tên trống hoặc số tín chỉ 0 thì hiển thị lỗi tương ứng ngay dưới ô sai và giữ lại dữ liệu hợp lệ đã nhập.
-
-Không đưa học kỳ, giảng viên hoặc sĩ số vào F07; các thông tin đó thuộc form quản lý lớp học phần F08.
-
-## Ví dụ form F06 – Quản lý học kỳ (dự kiến)
-
-Dữ liệu đúng: tên kỳ **Học kỳ 2 - 2026–2027**, bắt đầu đăng ký **01/01/2027 08:00**, kết thúc **15/01/2027 17:00**, trạng thái **mở** (giả sử tên kỳ chưa tồn tại).
-
-Dữ liệu sai: giữ tên kỳ và thời điểm bắt đầu như trên nhưng kết thúc **31/12/2026 17:00**. Form phải báo lỗi tại trường kết thúc vì thời gian kết thúc phải sau thời gian bắt đầu, không lưu dữ liệu sai.
