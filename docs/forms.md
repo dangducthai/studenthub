@@ -1,6 +1,6 @@
 # StudentHub · Các form chính
 
-Phạm vi Buổi 3 là kiểm tra dữ liệu khi thêm học phần (F07), gồm đúng ba trường nhập liệu: mã học phần, tên học phần và số tín chỉ. Các form khác là thiết kế dự kiến. Mã F dùng chung với [quy tắc kiểm tra](validation-rules.md) và [danh sách route](routes.md).
+Form thêm học phần (F07) đã kiểm tra ba trường gồm mã học phần, tên học phần và số tín chỉ. Các form khác là thiết kế dự kiến. Mã F dùng chung với [quy tắc kiểm tra](validation-rules.md) và [danh sách route](routes.md).
 
 | Mã | Người dùng | Màn hình | Dữ liệu gửi | Kết quả |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Phạm vi Buổi 3 là kiểm tra dữ liệu khi thêm học phần (F07), gồ
 | F04 | Sinh viên | Lịch sử và hủy | Bộ lọc học kỳ, trạng thái hoặc mã đăng ký cần hủy | Giữ lịch sử và cập nhật chỗ trống |
 | F05 | Giảng viên | Lớp phụ trách | Học kỳ, lớp, trang | Danh sách sinh viên thuộc lớp được phân công |
 | F06 | Admin | Quản lý học kỳ | Tên, thời điểm bắt đầu và kết thúc đăng ký, trạng thái | Tạo, sửa, mở, khóa hoặc xóa kỳ |
-| F07 | Admin (dự kiến) | Danh mục, thêm/sửa học phần | Mã, tên, số tín chỉ | Buổi 3 chỉ xem kết quả hợp lệ hoặc sửa lỗi. Sau này thêm, sửa, xóa trong danh mục |
+| F07 | Admin (dự kiến) | Danh mục, thêm/sửa học phần | Mã, tên, số tín chỉ | Hiện chỉ xem kết quả hợp lệ hoặc sửa lỗi. Dự kiến thêm, sửa, xóa trong danh mục |
 | F08 | Admin | Quản lý lớp học phần | Mã lớp, học kỳ, học phần, giảng viên, sĩ số, trạng thái | Tạo, sửa, khóa hoặc xóa lớp |
 | F09 | Admin | Quản lý tài khoản | Họ tên, email, mật khẩu, vai trò, trạng thái | Tạo, sửa, khóa tài khoản |
 
@@ -31,9 +31,9 @@ Mở [bản phác thảo 10 màn hình](wireframes.html) qua máy chủ PHP ho�
 | Tên học phần | `title` | Văn bản | Có | Lập trình Web |
 | Số tín chỉ | `credits` | Số nguyên | Có | 3 |
 
-Nút chính: **Thêm học phần**. Form gửi kèm trường ẩn `_csrf` để kiểm tra yêu cầu; đây không phải trường nghiệp vụ thứ tư.
+Nhấn **Kiểm tra thông tin** để gửi form. Trường ẩn `_csrf` giúp máy chủ kiểm tra yêu cầu.
 
-Ví dụ nhập đúng: WEB101, Lập trình Web, 3. Nếu hợp lệ, người dùng nhận thông báo kết quả; ở Buổi 3 chưa lưu vào cơ sở dữ liệu. Nếu nhập mã WEB-01, tên trống hoặc số tín chỉ 0 thì hiển thị lỗi tương ứng ngay dưới ô sai và giữ lại dữ liệu hợp lệ đã nhập.
+Thử nhập `WEB101`, `Lập trình Web` và `3`. Form hiển thị kết quả hợp lệ và chưa lưu vào cơ sở dữ liệu. Nếu nhập mã WEB-01, tên trống hoặc số tín chỉ 0 thì form hiển thị lỗi ngay dưới ô sai và giữ lại dữ liệu hợp lệ đã nhập.
 
 Không đưa học kỳ, giảng viên hoặc sĩ số vào F07; các thông tin đó thuộc form quản lý lớp học phần F08.
 

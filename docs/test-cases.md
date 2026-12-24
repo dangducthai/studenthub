@@ -1,4 +1,4 @@
-# Kiểm thử Buổi 3 · Thêm học phần
+# Kiểm thử F07 · Thêm học phần
 
 Mở form từ trang chủ. Dữ liệu gốc là mã WEB101, tên Lập trình Web, 3 tín chỉ. Mỗi dòng chỉ thay phần được ghi trong cột dữ liệu. Nhấn **Kiểm tra thông tin**. Không cần MySQL. Dùng nút **Nhập lại** để mở form trống.
 
