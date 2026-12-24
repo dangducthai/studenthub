@@ -111,7 +111,7 @@ $fields = [
                     <?php endif; ?>
                 </div>
             </section>
-            <p class="note">Bản thực hành Buổi 3 · Dữ liệu chưa được lưu vào cơ sở dữ liệu.</p>
+            <p class="note">Dữ liệu chưa được lưu vào cơ sở dữ liệu.</p>
         </aside>
     </div>
 </main>
