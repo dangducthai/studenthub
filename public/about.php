@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 $members = [
-    ['name' => 'Đặng Đức Thái', 'role' => 'Nhóm trưởng, tích hợp và README', 'branch' => 'feature/b03-thai'],
-    ['name' => 'Nguyễn Đức Tài', 'role' => 'Wireframe và giao diện form', 'branch' => 'feature/b03-tai'],
-    ['name' => 'Nguyễn Văn Dương', 'role' => 'Danh sách form, validation và quy tắc nghiệp vụ', 'branch' => 'feature/b03-duong'],
-    ['name' => 'Nguyễn Tiến Dũng', 'role' => 'Route và kiểm thử', 'branch' => 'feature/b03-dung'],
-    ['name' => 'Trần Nguyên Vũ', 'role' => 'Form PHP, kiểm tra dữ liệu và CSRF', 'branch' => 'feature/b03-vu'],
+    ['name' => 'Đặng Đức Thái', 'role' => 'Nhóm trưởng, tích hợp, đăng nhập và phân quyền'],
+    ['name' => 'Nguyễn Đức Tài', 'role' => 'Giao diện dùng chung và trải nghiệm sinh viên'],
+    ['name' => 'Nguyễn Văn Dương', 'role' => 'Cơ sở dữ liệu, học kỳ, lớp và quy tắc nghiệp vụ'],
+    ['name' => 'Nguyễn Tiến Dũng', 'role' => 'Đăng ký, hủy đăng ký và kiểm thử'],
+    ['name' => 'Trần Nguyên Vũ', 'role' => 'Xử lý phía máy chủ và quản lý học phần'],
 ];
 
 $topic = 'Hệ thống quản lý khóa học và đăng ký học phần';
@@ -28,12 +28,12 @@ function e(string $value): string
 <body>
 <main class="container">
     <h1>Nhóm StudentHub</h1>
-    <p><strong>Đề tài dự kiến:</strong> <?= e($topic) ?></p>
+    <p><strong>Đề tài:</strong> <?= e($topic) ?></p>
 
-    <h2>Thành viên và phân công Buổi 3</h2>
+    <h2>Đội ngũ phát triển</h2>
     <table>
         <thead>
-        <tr><th>#</th><th>Họ tên</th><th>Vai trò</th><th>Nhánh Git</th></tr>
+        <tr><th>#</th><th>Họ tên</th><th>Trách nhiệm chính</th></tr>
         </thead>
         <tbody>
         <?php foreach ($members as $i => $member): ?>
@@ -41,7 +41,6 @@ function e(string $value): string
                 <td><?= $i + 1 ?></td>
                 <td><?= e($member['name']) ?></td>
                 <td><?= e($member['role']) ?></td>
-                <td><code><?= e($member['branch']) ?></code></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

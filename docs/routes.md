@@ -1,6 +1,6 @@
 # StudentHub · Danh sách route
 
-## Chạy được ở Buổi 3
+## Các đường dẫn hiện có
 
 Đường dẫn dưới đây tính từ thư mục public/ trên máy chủ PHP.
 
